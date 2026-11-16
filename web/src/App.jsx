@@ -170,9 +170,9 @@ function Home({ catalog }) {
 
       <section className="mt-10" aria-label="Chọn firmware">
         <p className="font-mono text-[11px] tracking-[0.14em] text-muted uppercase">Firmware</p>
-        <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {status === 'loading' &&
-            [0, 1, 2].map((i) => <div key={i} className="h-20 animate-pulse rounded-2xl bg-surface" />)}
+            [0, 1, 2, 3].map((i) => <div key={i} className="h-20 animate-pulse rounded-2xl bg-surface" />)}
           {stacks.map((stack) => {
             if (stack.id === 'ardupilot') {
               return (

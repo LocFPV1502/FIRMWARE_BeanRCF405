@@ -27,7 +27,7 @@ test('parses ArduPilot APJ and DFU hex', () => {
   assert.equal(parseFirmwarePath('ardupilot_4.6.3/ardurover-bl.hex').vehicle, 'rover')
 })
 
-test('parses Betaflight and INAV root hex files', () => {
+test('parses Betaflight, INAV, and RotorFlight root hex files', () => {
   const bf = parseFirmwarePath('betaflight_2026.6.0-alpha_STM32F405_BEANRCF405.hex')
   assert.equal(bf.stack, 'betaflight')
   assert.equal(bf.version, '2026.6.0-alpha')
@@ -35,6 +35,13 @@ test('parses Betaflight and INAV root hex files', () => {
   const inav = parseFirmwarePath('inav_9.1.0_BEANRCF405.hex')
   assert.equal(inav.stack, 'inav')
   assert.equal(inav.version, '9.1.0')
+
+  const rf = parseFirmwarePath('rotorflight_4.7.0_BEANRCF405.hex', 1415298)
+  assert.equal(rf.stack, 'rotorflight')
+  assert.equal(rf.version, '4.7.0')
+  assert.equal(rf.format, 'hex')
+  assert.equal(rf.role, 'firmware')
+  assert.equal(rf.size, 1415298)
 })
 
 test('skips non-firmware paths', () => {
@@ -43,13 +50,15 @@ test('skips non-firmware paths', () => {
   assert.equal(isFirmwarePath('inav_9.1.0_BEANRCF405.hex'), true)
 })
 
-test('fallback catalog has three stacks', () => {
+test('fallback catalog has four stacks', () => {
   const stacks = fallbackCatalog()
   assert.deepEqual(
     stacks.map((s) => s.id),
-    ['ardupilot', 'betaflight', 'inav'],
+    ['ardupilot', 'betaflight', 'inav', 'rotorflight'],
   )
   assert.equal(stacks[0].files.length, 12)
+  assert.equal(stacks[3].version, '4.7.0')
+  assert.equal(stacks[3].files.length, 1)
 })
 
 test('formatBytes', () => {

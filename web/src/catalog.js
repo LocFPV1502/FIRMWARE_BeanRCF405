@@ -26,6 +26,13 @@ export const STACKS = [
     tagline: 'GPS · wing · long range',
     hint: 'Flash file HEX trong INAV Configurator.',
   },
+  {
+    id: 'rotorflight',
+    name: 'RotorFlight',
+    logo: '/logos/rotorflight.png',
+    tagline: 'Trực thăng',
+    hint: 'Flash file HEX trong Rotorflight Configurator. File này ghi từ đầu flash và thay firmware đang có trên mạch. Ảnh kiểm tra trên bàn: gyro phải hiện ICM42688P trước khi arm. HSE 8 MHz, thang pin 11.0 và dòng 40 A/V chưa đo lại. La bàn IST8310 chưa có driver.',
+  },
 ]
 
 const FIRMWARE_EXT = /\.(hex|apj|bin)$/i
@@ -46,6 +53,7 @@ export const FALLBACK_FILES = [
   { path: 'ardupilot_4.6.3/ardurover-nobd-bl.hex', size: 2420888 },
   { path: 'betaflight_2026.6.0-alpha_STM32F405_BEANRCF405.hex', size: 1547397 },
   { path: 'inav_9.1.0_BEANRCF405.hex', size: 1759275 },
+  { path: 'rotorflight_4.7.0_BEANRCF405.hex', size: 1415298 },
 ]
 
 export function isFirmwarePath(path) {
@@ -63,6 +71,7 @@ export function parseFirmwarePath(path, size = 0) {
   let stack = 'other'
   if (/ardupilot|arducopter|arduplane|ardurover/.test(hay)) stack = 'ardupilot'
   else if (/betaflight/.test(hay)) stack = 'betaflight'
+  else if (hay.includes('rotorflight')) stack = 'rotorflight'
   else if (hay.includes('inav')) stack = 'inav'
 
   const versionMatch = folder.match(VERSION_RE) || name.match(VERSION_RE)
