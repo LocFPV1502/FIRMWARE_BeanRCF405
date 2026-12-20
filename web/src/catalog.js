@@ -39,18 +39,18 @@ const FIRMWARE_EXT = /\.(hex|apj|bin)$/i
 const VERSION_RE = /(\d+\.\d+(?:\.\d+)?(?:-[A-Za-z0-9.]+)?)/
 
 export const FALLBACK_FILES = [
-  { path: 'ardupilot_4.6.3/arducopter-bl.apj', size: 843710 },
-  { path: 'ardupilot_4.6.3/arducopter-bl.hex', size: 2684156 },
-  { path: 'ardupilot_4.6.3/arduplane-bl.apj', size: 890578 },
-  { path: 'ardupilot_4.6.3/arduplane-bl.hex', size: 2812916 },
-  { path: 'ardupilot_4.6.3/ardurover-bl.apj', size: 771891 },
-  { path: 'ardupilot_4.6.3/ardurover-bl.hex', size: 2433060 },
-  { path: 'ardupilot_4.6.3/arducopter-nobd-bl.apj', size: 840092 },
-  { path: 'ardupilot_4.6.3/arducopter-nobd-bl.hex', size: 2672100 },
-  { path: 'ardupilot_4.6.3/arduplane-nobd-bl.apj', size: 885124 },
-  { path: 'ardupilot_4.6.3/arduplane-nobd-bl.hex', size: 2799436 },
-  { path: 'ardupilot_4.6.3/ardurover-nobd-bl.apj', size: 767305 },
-  { path: 'ardupilot_4.6.3/ardurover-nobd-bl.hex', size: 2420888 },
+  { path: 'ardupilot_4.6.3/arducopter-bl.apj', size: 776839 },
+  { path: 'ardupilot_4.6.3/arducopter-bl.hex', size: 2472156 },
+  { path: 'ardupilot_4.6.3/arduplane-bl.apj', size: 813455 },
+  { path: 'ardupilot_4.6.3/arduplane-bl.hex', size: 2573768 },
+  { path: 'ardupilot_4.6.3/ardurover-bl.apj', size: 712715 },
+  { path: 'ardupilot_4.6.3/ardurover-bl.hex', size: 2248516 },
+  { path: 'ardupilot_4.6.3/arducopter-nobidir-bl.apj', size: 772359 },
+  { path: 'ardupilot_4.6.3/arducopter-nobidir-bl.hex', size: 2460760 },
+  { path: 'ardupilot_4.6.3/arduplane-nobidir-bl.apj', size: 809599 },
+  { path: 'ardupilot_4.6.3/arduplane-nobidir-bl.hex', size: 2561800 },
+  { path: 'ardupilot_4.6.3/ardurover-nobidir-bl.apj', size: 708111 },
+  { path: 'ardupilot_4.6.3/ardurover-nobidir-bl.hex', size: 2236856 },
   { path: 'betaflight_2026.6.0-alpha_STM32F405_BEANRCF405.hex', size: 1547397 },
   { path: 'inav_9.1.0_BEANRCF405.hex', size: 1759275 },
   { path: 'rotorflight_4.7.0_BEANRCF405.hex', size: 1415298 },
@@ -95,7 +95,7 @@ export function parseFirmwarePath(path, size = 0) {
     if (lower.includes('copter')) vehicle = 'copter'
     else if (lower.includes('plane')) vehicle = 'plane'
     else if (lower.includes('rover')) vehicle = 'rover'
-    bdshot = !lower.includes('nobd')
+    bdshot = !lower.includes('nobidir') && !lower.includes('nobd')
   }
 
   return { path, name, stack, version, role, format, size, vehicle, bdshot }

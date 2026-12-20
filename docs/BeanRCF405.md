@@ -42,9 +42,9 @@ Flash: sector 0 là bootloader, sector 1 và 2 là tham số (`STORAGE_FLASH_PAG
 
 `SERIAL_ORDER` bắt đầu bằng `OTG1`. UART không dùng DMA vì DMA1 và DMA2 dành cho motor, IMU, OSD và I2C. Mặc định trong hwdef: SERIAL1 là RC input, SERIAL2 là GPS, SERIAL3..6 là None. `defaults.parm` đè lại: SERIAL1 tắt, GPS trên SERIAL2, RC (protocol 23) trên SERIAL3. Tham số đã lưu trên mạch vẫn thắng file này.
 
-IMU: `IMU Invensensev3`, SPI mode 3, probe 1 MHz, chạy 8 MHz, hướng `ROTATION_PITCH_180_YAW_90`. Probe lỗi vẫn boot (`HAL_INS_TEMP_NO_IMU`, `HAL_INS_REPORT_WHOAMI_FAIL`). WHOAMI đúng là 0x47. Byte khác hiện trong Mission Planner Messages. Không arm khi byte đó sai.
+IMU: `IMU Invensensev3`, SPI mode 3, probe 1 MHz, chạy 8 MHz, hướng `ROTATION_PITCH_180_YAW_90` một lần. `AHRS_ORIENTATION` mặc định 0, không xoay lần hai. Probe lỗi vẫn boot (`HAL_INS_TEMP_NO_IMU`, `HAL_INS_REPORT_WHOAMI_FAIL`). WHOAMI đúng là 0x47. Byte khác hiện trong Mission Planner Messages. Không arm khi byte đó sai.
 
-La bàn: `COMPASS IST8310 I2C:0:0x0E` với `ROTATION_ROLL_180`. `HAL_COMPASS_FORCE_INTERNAL` xoá `COMPASS_EXTERNAL` 1 và `COMPASS_ORIENT` 8 đã lưu, để Roll180 không bị áp hai lần. `HAL_AHRS_ORIENTATION_FIXED ROTATION_NONE` để hướng 26 đã lưu không cộng thêm lên IMU. `COMPASS_AUTO_ROT` giữ mặc định thư viện (2). `FRAME_TYPE` không nằm trong defaults.
+La bàn: `COMPASS IST8310 I2C:0:0x0E` với `ROTATION_ROLL_180`. `HAL_COMPASS_FORCE_INTERNAL` xoá `COMPASS_EXTERNAL` 1 và `COMPASS_ORIENT` 8 đã lưu, để Roll180 không bị áp hai lần. `AHRS_ORIENTATION` vẫn sửa được và mặc định 0. `COMPASS_AUTO_ROT` giữ mặc định thư viện (2). `FRAME_TYPE` không nằm trong defaults.
 
 Baro: `BARO BMP388 I2C:0:0x76`. Vẫn cho boot khi không có baro. Sau `minimize_fpv_osd.inc` thì bật lại probe baro I2C ngoài.
 
@@ -105,9 +105,9 @@ Trang tải nằm ở `web/`. Catalog đọc cây GitHub `LocFPV1502/FIRMWARE_Be
 Ảnh ArduPilot của BeanRC nằm ở `ardupilot_4.6.3/`.
 
 - Có bdshot: board id 1203, tên `*-bl.apj` và `*-bl.hex`.
-- Không bdshot: board id 1204, build `BeanRCF405-DShot`, tên `*-nobd-bl.apj` và `*-nobd-bl.hex`.
+- Không bdshot: cùng board id 1203, build `BeanRCF405-nobidir`, tên `*-nobidir-bl.apj` và `*-nobidir-bl.hex`.
 
-Hai board id cố ý khác nhau. APJ chỉ cập nhật đúng bootloader cùng id. File Copter từng có trong thư mục này mang board id 1125 và đã được thay.
+Hai bản dùng chung `Tools/bootloaders/BeanRCF405_bl.bin`. Mạch còn bootloader cũ board id 1204 thì nạp file HEX một lần. Sau đó APJ đổi được giữa hai bản. File Copter từng có trong thư mục này mang board id 1125 và đã được thay.
 
 ## Giá trị chưa đo lại trong lần ghi này
 
@@ -116,7 +116,7 @@ Giữ như đang ghi trong hwdef BeanRC. Không đổi nếu chưa có phép đo
 - Thạch anh 8 MHz. Pinout không liệt kê PH0/PH1.
 - `BATT_VOLT_MULT` 11.0 và `BATT_AMP_PERVLT` 40. Hai số này chưa hiệu chuẩn.
 - Mức còi active-low.
-- Hướng IMU `ROTATION_PITCH_180_YAW_90` và la bàn `ROTATION_ROLL_180`. Một hiệu chuẩn accel sáu mặt vẫn qua được khi trục lệch 90 độ. Offset accel áp sau phép quay của driver.
+- Hướng IMU `ROTATION_PITCH_180_YAW_90` và la bàn `ROTATION_ROLL_180`. `AHRS_ORIENTATION` mặc định 0, không cộng yaw 180. Offset accel áp sau phép quay của driver.
 - Offset la bàn lưu theo thân máy. Đổi hướng IMU thì calibrate lại accel. Đổi hướng la bàn thì calibrate lại offset la bàn.
 
 ## Bản build 2026-11-02
@@ -126,9 +126,9 @@ Giữ như đang ghi trong hwdef BeanRC. Không đổi nếu chưa có phép đo
 | Ảnh | Flash đã dùng | Flash còn | File trong repo |
 | --- | --- | --- | --- |
 | ArduCopter V4.6.3-qwik | 926751 | 72612 | `arducopter-bl.apj` 843710 byte, `arducopter-bl.hex` 2684156 byte |
-| ArduPlane V4.6.3 | 973615 | 25809 | `arduplane-bl.apj` 890578 byte, `arduplane-bl.hex` 2812916 byte |
+| ArduPlane V4.6.3 | 973723 | 25692 | `arduplane-bl.apj` 890766 byte, `arduplane-bl.hex` 2813208 byte |
 | ArduRover V4.6.3 | 835495 | 163916 | `ardurover-bl.apj` 771891 byte, `ardurover-bl.hex` 2433060 byte |
 
-Plane bản bdshot được build lại ngày 2026-11-03, cùng git `92b0cd78`. Flash đã dùng là text + data. Ảnh một chiều `BeanRCF405-DShot` cùng ngày dùng 968711 byte, còn 30713 byte. File `arduplane-nobd-bl.apj` vẫn 885124 byte và `arduplane-nobd-bl.hex` vẫn 2799436 byte. Plane còn khoảng 25 KB. Lần build sau nếu link tràn thì tắt feature trong hwdef BeanRC, không bỏ IMU, timer motor, hoặc OSD.
+Plane bản bdshot được build lại ngày 2026-11-03, cùng git `92b0cd78`. `AHRS_ORIENTATION` chỉnh được, mặc định 4 (Yaw180). Flash đã dùng là text + data, 973723 byte, còn 25692 byte. Ảnh một chiều `BeanRCF405-DShot` cùng ngày dùng 968711 byte, còn 30713 byte. File `arduplane-nobd-bl.apj` vẫn 885124 byte và `arduplane-nobd-bl.hex` vẫn 2799436 byte. Plane còn khoảng 25 KB. Lần build sau nếu link tràn thì tắt feature trong hwdef BeanRC, không bỏ IMU, timer motor, hoặc OSD.
 
 Cây này không bật `AP_CHECK_FIRMWARE_ENABLED`, nên waf in `No APP_DESCRIPTOR found`. Đó là cấu hình mặc định của bản 4.6.3 khi không truyền `--enable-check-firmware`, không phải lỗi link. Chưa nạp lên mạch.

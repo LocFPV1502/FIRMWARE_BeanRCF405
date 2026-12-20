@@ -13,9 +13,9 @@ BETAF405 là mạch khác. Cây Betaflight và cây INAV không phải tài li�
 Hai ảnh ArduPilot của cùng mạch BeanRC:
 
 - `BeanRCF405`, board id 1203, có bidirectional DShot. File `arducopter-bl.apj` và `arducopter-bl.hex`, cùng kiểu cho Plane và Rover.
-- `BeanRCF405-DShot`, board id 1204, chỉ DShot một chiều. File `arducopter-nobd-bl.apj` và `arducopter-nobd-bl.hex`, cùng kiểu cho Plane và Rover.
+- `BeanRCF405-nobidir`, cùng board id 1203, chỉ DShot một chiều. File `arducopter-nobidir-bl.apj` và `arducopter-nobidir-bl.hex`, cùng kiểu cho Plane và Rover.
 
-Không đổi 1204 thành 1203. Bootloader chỉ nhận APJ đúng board id của nó. Đổi giữa có bdshot và không bdshot thì nạp file HEX lần đầu, không nạp chéo bằng APJ.
+Cả hai ảnh dùng một bootloader: `Tools/bootloaders/BeanRCF405_bl.bin`. Không build `BeanRCF405-nobidir_bl.bin`. Mạch còn bootloader cũ board id 1204 thì nạp file HEX một lần. Sau đó APJ của cả hai bản đều được nhận.
 
 File `.apj` để cập nhật qua Mission Planner. File `.hex` để nạp lần đầu. Sửa kích thước tương ứng trong `web/src/catalog.js` (`FALLBACK_FILES`). Không commit, không push, trừ khi được yêu cầu.
 
